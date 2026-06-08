@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlliedScribe — AHTR Drafts from Your Consult Notes | SIRA, icare, DVA, Comcare</title>
+  <meta name="description" content="Paste your consult notes and get a compliant AHTR draft in seconds. Built for Australian allied health. SIRA09191, icare, DVA and Comcare. You review and sign every word." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">Allied<span>Scribe</span></a>
+    <nav class="header-nav">
+      <a href="#how-it-works">How it works</a>
+      <a href="#trust">About</a>
+      <a href="https://alliedscribe.com.au" class="btn btn-sm btn-outline">Sign up free</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO + TOOL ===================== -->
+<section class="hero" id="tool">
+  <div class="container">
+    <div class="hero-text">
+      <h1>AHTRs, referrals and reports — drafted from your notes in seconds.</h1>
+      <p class="hero-sub">Built for Australian allied health. Paste your consult notes, get a compliant draft for SIRA, icare, DVA and Comcare. You review and sign every word.</p>
+      <div class="scheme-pills">
+        <span>SIRA09191</span>
+        <span>icare</span>
+        <span>DVA</span>
+        <span>Comcare</span>
+      </div>
+    </div>
+
+    <div class="tool-card" id="generator">
+      <div class="tool-card-inner">
+        <label for="notes-input" class="tool-label">Paste your consult notes</label>
+        <textarea
+          id="notes-input"
+          placeholder="Paste session notes, assessment findings, treatment summary — anything from your clinical record. The more detail you include, the better the draft."
+          rows="10"
+        ></textarea>
+        <div class="tool-actions">
+          <button id="generate-btn" class="btn btn-primary btn-lg" onclick="handleGenerate()">
+            <span class="btn-text">Generate AHTR draft</span>
+            <span class="btn-spinner" hidden>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2" stroke-dasharray="40" stroke-dashoffset="30"><animateTransform attributeName="transform" type="rotate" from="0 10 10" to="360 10 10" dur="0.8s" repeatCount="indefinite"/></circle></svg>
+              Generating…
+            </span>
+          </button>
+          <p class="tool-note">Free — no signup needed for your first draft.</p>
+        </div>
+      </div>
+
+      <!-- RESULT AREA -->
+      <div id="result-area" class="result-area" hidden>
+        <div class="result-header">
+          <div class="result-title-row">
+            <h3>AHTR Draft</h3>
+            <button class="btn btn-sm btn-ghost" onclick="copyDraft()">Copy</button>
+          </div>
+          <div class="draft-disclaimer">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8z" fill="currentColor"/><path d="M8 4.5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 018 4.5zM8 11a1 1 0 100-2 1 1 0 000 2z" fill="currentColor"/></svg>
+            Draft only — review, edit and sign before submitting.
+          </div>
+        </div>
+        <pre id="draft-output" class="draft-output"></pre>
+
+        <!-- SOFT GATE (shown after first free generation) -->
+        <div id="soft-gate" class="soft-gate" hidden>
+          <div class="soft-gate-inner">
+            <h3>Like what you see?</h3>
+            <p>Create a free account to save this draft, edit it, and generate your next one. No credit card needed.</p>
+            <form class="gate-form" onsubmit="handleSignup(event)">
+              <input type="email" id="gate-email" placeholder="your@email.com" required autocomplete="email" />
+              <button type="submit" class="btn btn-primary">Create free account</button>
+            </form>
+            <p class="gate-fine">By signing up you agree to our <a href="#">terms</a> and <a href="#">privacy policy</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ERROR AREA -->
+      <div id="error-area" class="error-area" hidden>
+        <p id="error-message"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="how-it-works" id="how-it-works">
+  <div class="container">
+    <h2>How it works</h2>
+    <p class="section-sub">Three steps from notes to a form-ready draft.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Paste your notes</h3>
+        <p>Copy your session notes, assessment findings, or any clinical record text directly into the box. No special formatting needed.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Review the draft</h3>
+        <p>AlliedScribe generates a structured AHTR draft in seconds. Each section maps to the SIRA09191 form. Gaps are clearly flagged for your attention.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Edit and sign off</h3>
+        <p>You stay in control. Edit, refine, and sign the final document yourself before submitting — nothing ever goes anywhere without you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRUST & COMPLIANCE ===================== -->
+<section class="trust" id="trust">
+  <div class="container">
+    <h2>Built for compliance. Designed for clinicians.</h2>
+    <p class="section-sub">The silent concern with any AI tool for clinical paperwork is whether it's safe and compliant. Here's why it is.</p>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon">✍️</div>
+        <h3>You review and sign every word</h3>
+        <p>AlliedScribe drafts — you decide. Every field is editable and nothing leaves without your sign-off. You are always the treating clinician of record.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🚫</div>
+        <h3>Nothing is ever auto-submitted</h3>
+        <p>AlliedScribe does not connect to SIRA, icare, or any scheme portal. It produces a text draft. How and when you submit is entirely your decision.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🔒</div>
+        <h3>Your notes stay private</h3>
+        <p>Notes you paste are used only to generate your draft and are not stored, logged, or used for training. They are processed in transit and discarded.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🏥</div>
+        <h3>Built by a practising AEP</h3>
+        <p>AlliedScribe was built by an Accredited Exercise Physiologist who fills out these forms weekly. The prompts are tuned to insurer expectations, not guesswork.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOCIAL PROOF (placeholder) ===================== -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <h2>What clinicians are saying</h2>
+    <div class="testimonial-grid">
+      <!-- Slot 1 -->
+      <div class="testimonial testimonial-placeholder">
+        <blockquote>"[Testimonial from early user — to be added]"</blockquote>
+        <cite>— Name, Credential, Location</cite>
+      </div>
+      <!-- Slot 2 -->
+      <div class="testimonial testimonial-placeholder">
+        <blockquote>"[Testimonial from early user — to be added]"</blockquote>
+        <cite>— Name, Credential, Location</cite>
+      </div>
+      <!-- Slot 3 -->
+      <div class="testimonial testimonial-placeholder">
+        <blockquote>"[Testimonial from early user — to be added]"</blockquote>
+        <cite>— Name, Credential, Location</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICING TEASER ===================== -->
+<section class="pricing-teaser" id="pricing">
+  <div class="container pricing-inner">
+    <div class="pricing-text">
+      <h2>Free to try. Affordable to keep.</h2>
+      <p>Your first AHTR draft is free — no account needed. Create a free account to save drafts, generate more, and access the full template library across SIRA, icare, DVA and Comcare.</p>
+      <p class="pricing-hint">Paid plans from <strong>$29/month</strong>. Cancel any time.</p>
+    </div>
+    <div class="pricing-cta">
+      <a href="#tool" class="btn btn-primary btn-lg">Try it free now</a>
+      <a href="#" class="btn btn-outline btn-lg">See full pricing</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="logo logo-light">Allied<span>Scribe</span></a>
+      <p>Paperwork tools for Australian allied health professionals.</p>
+      <p class="footer-built">Built by an Accredited Exercise Physiologist.</p>
+    </div>
+    <nav class="footer-nav">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#tool">AHTR Generator</a>
+        <a href="https://alliedscribe.com.au#pricing">Pricing</a>
+        <a href="https://alliedscribe.com.au">Sign up</a>
+      </div>
+      <div class="footer-col">
+        <h4>Schemes</h4>
+        <a href="#">SIRA (NSW)</a>
+        <a href="#">icare</a>
+        <a href="#">DVA</a>
+        <a href="#">Comcare</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Contact</a>
+      </div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2025 AlliedScribe. Not a substitute for professional clinical judgement. All generated content must be reviewed and signed by the treating clinician before submission.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
